@@ -12,7 +12,12 @@
 
 `docker ps`, `docker ps -a`
 
-`docker exec -it d3fca4cc93c1 -- sh`
+> docker run mcr.microsoft.com/dotnet/sdk
+> 27d6902764a2   mcr.microsoft.com/dotnet/sdk   "sleep infinity" 
+
+`docker exec -it 27d6902764a2 bash`
+
+
 
 
 
