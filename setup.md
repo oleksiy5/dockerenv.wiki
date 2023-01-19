@@ -6,9 +6,9 @@
 
 `docker pull ubuntu`
 
-
-
 `docker images`
+
+`docker run -d ubuntu sleep infinity`
 
 `docker ps`
 
