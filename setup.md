@@ -10,9 +10,9 @@
 
 `docker run -d ubuntu sleep infinity`
 
-`docker ps`
+`docker ps`, `docker ps -a`
 
-`docker ps -a`
+`docker exec -it d3fca4cc93c1 -- sh`
 
 
 
