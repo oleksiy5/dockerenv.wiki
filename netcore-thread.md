@@ -1,4 +1,60 @@
-avait and async net core
+# avait and async net core
+
+using System;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Linq;
+public class Program
+{
+	public static void Main()
+	{
+		Console.WriteLine("Hello World");
+		int r = DoMultipleAsyncOperations().Result;
+		//Thread.Sleep();
+		Console.WriteLine("rr"+r);
+	}
+	
+	static async Task<int> DoMultipleAsyncOperations()
+{
+    // Create a list of tasks
+    List<Task<int>> tasks = new List<Task<int>>();
+
+    // Add asynchronous operations to the list
+    tasks.Add(Task.Run(async () => await Operation1Async(10000)));
+    tasks.Add(Task.Run(async () => await Operation1Async(5000)));
+    tasks.Add(Task.Run(async () => await Operation1Async(2000)));
+
+    // Wait for all tasks to complete
+    Console.WriteLine("start");
+		int[] r = await Task.WhenAll(tasks);
+		Console.WriteLine("end");
+		//int rr = r.Sum();
+		//Console.WriteLine(">>"+rr);
+		
+	return r.Sum();
+    // Perform any follow-up actions here
+}
+	
+	static async Task<int> Operation1Async(int delay)
+	{
+		Console.WriteLine(delay);
+		Task.Delay(delay);
+		return delay;
+	}
+	static async Task<int> Operation2Async()
+	{
+		Console.WriteLine("o2");
+		Task.Delay(7000);
+		return 7000;
+	}
+	static async Task<int> Operation3Async()
+	{
+		Console.WriteLine("o3");
+		Task.Delay(3000);
+		return 3000;
+	}
+	
+}
 
      using System;
 using System.Threading;
