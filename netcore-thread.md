@@ -1,5 +1,37 @@
 # avait and async net core
 
+class Compute
+ 44 {       
+ 45         public async Task<int> GetResult()
+ 46         {   
+ 47             // Create a list of tasks
+ 48             //Task<int> t1 = Task.Run(() => Mod(2, "t1"));
+ 49             //Task<int> t2 = Task.Run(() => Mod(3, "t2"));
+ 50             //Task<int>[] tasks = {t1, t2};
+ 51             var tasks = new List<Task<int>>();
+ 52             for(int i=0;i<5;i++)
+ 53             {
+ 54                     tasks.Add(Task.Run(() => Mod(i, "t"+i)));
+ 55             }
+ 56             int[] r = await Task.WhenAll(tasks);
+ 57 
+ 58             return r.Sum(); //t1.Result+t2.Result;
+ 59         }
+ 60 
+ 61         public int Mod(int i, string log)
+ 62         {
+ 63            int mod = i % 2;
+ 64            int sleep = (3000);
+ 65 
+ 66            Console.WriteLine(log+";time"+sleep+";result "+mod);
+ 67 
+ 68            Task.Delay(sleep);
+ 69 
+ 70            return mod;
+ 71         }
+ 72 }
+
+***
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
