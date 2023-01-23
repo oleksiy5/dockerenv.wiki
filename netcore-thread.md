@@ -1,3 +1,21 @@
+# Task 
+
+In C#, you can use the Task class from the System.Threading. Tasks namespace to run parallel tasks and avoid overriding.
+
+You can create a new task for each instance of the method and start them all at once using the `Task.Run()` method. The Task class also has a non-blocking `WaitAll()` method that can be used to wait for all tasks to complete.
+
+You could also use the `Parallel` class from System.Threading `to run multiple tasks in parallel`. The `Parallel.Invoke()` method allows you to execute multiple tasks at the same time and the `Parallel.ForEach()` method allows you to execute a method for each item of an enumerable collection in parallel.
+
+It's also possible to use the `async/await` pattern to run multiple asynchronous tasks concurrently, but be aware that this pattern is not always the best choice for parallel processing.
+
+> Exercise: 
+
+# example without task
+
+# example overriding
+
+# improve to overriding
+
 # avait and async net core
 
 public int GetResult()
